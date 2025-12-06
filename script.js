@@ -1,8 +1,8 @@
 const sounds = {
-    dog: "sounds/dog.mp3",
-    clap: "sounds/clap.mp3",
-    pop: "sounds/pop.mp3",
-    laugh: "sounds/laugh.mp3"
+    dog: "dog.mp3",
+    clap: "clap.mp3",
+    pop: "pop.mp3",
+    laugh: "laugh.mp3"
 };
 
 const volumeSlider = document.getElementById("volume");
@@ -40,3 +40,4 @@ for (let i = 0; i < buttons.length; i++) {
     });
 
 }
+
