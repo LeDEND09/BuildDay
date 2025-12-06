@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* CYBERPUNK NEON BACKGROUND */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: 
+        /* Neon grid */
+        linear-gradient(rgba(0, 238, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 238, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at top, #0a0018, #000000 80%);
+    background-size: 40px 40px, 40px 40px, cover;
+    animation: neon-grid-fade 4s infinite alternate ease-in-out;
+    font-family: 'Orbitron', sans-serif;
+    overflow-x: hidden;
+}
+
+/* GRID GLOW ANIMATION */
+@keyframes neon-grid-fade {
+    0% {
+        opacity: 0.8;
+        filter: drop-shadow(0 0 2px #00ff7b);
+    }
+    100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 6px #ffcc00);
+    }
+}
+
+/* MOVING NEON LIGHT SWEEP */
+body::before {
+    content: "";
+    position: absolute;
+    top: -200px;
+    left: -100px;
+    width: 300px;
+    height: 100vh;
+    background: linear-gradient(
+        120deg,
+        transparent 0%,
+        rgba(0, 255, 255, 0.2) 50%,
+        transparent 100%
+    );
+    filter: blur(40px);
+    animation: neon-sweep 6s infinite linear;
+}
+
+/* SWEEP ANIMATION */
+@keyframes neon-sweep {
+    0% { transform: translateX(-300px) rotate(20deg); }
+    100% { transform: translateX(1600px) rotate(20deg); }
+}
+
+/* FLOATING NEON PARTICLES */
+body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(0,255,255,0.25), transparent 70%);
+    opacity: 0.08;
+    animation: neon-pulse 5s infinite ease-in-out;
+}
+
+/* NEON PULSE */
+@keyframes neon-pulse {
+    0% { opacity: 0.05; transform: scale(1); }
+    50% { opacity: 0.12; transform: scale(1.03); }
+    100% { opacity: 0.05; transform: scale(1); }
+}
+
+h1 {
+    text-align: center;
+    font-size: 3rem;
+    margin-top: 2rem;
+    color: #00eaff;
+    text-shadow: 
+        0 0 10px #00eaff,
+        0 0 20px #00eaff,
+        0 0 40px #00eaff;
+    animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+    0% { opacity: 1; }
+    40% { opacity: 0.9; }
+    50% { opacity: 0.7; }
+    60% { opacity: 0.9; }
+    100% { opacity: 1; }
+}
+
+.sound {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+button {
+    padding: 18px 30px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid #00eaff;
+    color: #00eaff;
+    font-family: 'Orbitron', sans-serif;
+
+    text-shadow: 0 0 6px #00eaff;
+    box-shadow: 0 0 12px #00eaff, inset 0 0 10px #00eaff;
+
+    transition: 0.2s ease-in-out;
+}
+
+
+button:hover {
+    color: #ff00ff;
+    border-color: #ff00ff;
+    text-shadow: 0 0 8px #ff00ff;
+    box-shadow: 0 0 14px #ff00ff, inset 0 0 10px #ff00ff;
+    transform: scale(1.08);
+}
+
+/* MUTE BUTTON AREA */
+.mute {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+#muteBtn {
+    width: 180px;
+    font-size: 1.1rem;
+    border-radius: 50%;
+}
+
+/* VOLUME AREA */
+.control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.control h2 {
+    color: #00eaff;
+    text-shadow: 0 0 10px #00eaff;
+    border: #00eaff 2px outset;
+    border-radius: 10%;
+    padding: 1.1rem;
+    box-shadow: 0 0 8px #00eaff;
+}
+
+/* VOLUME SLIDER */
+.Vol-control {
+    width: 250px;
+    height: 6px;
+    cursor: pointer;
+    appearance: none;
+    background: #111;
+    border-radius: 4px;
+    box-shadow: 0 0 8px #00eaff;
+}
+
+/* SLIDER THUMB GLOW */
+.Vol-control::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #00eaff;
+    box-shadow: 0 0 10px #ffd900, 0 0 20px #e1ff00;
+}
+
+.Vol-control::-webkit-slider-thumb:hover {
+    background: #ff00ff;
+    box-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+}
+/* FIX: Allow clicking through neon layers */
+body::before,
+body::after {
+    pointer-events: none;
+}
+
+
+    </style>
+</head>
+
+<body>
+    <h1><i>Sound Board</i></h1>
+
+
+    <div class="sound">
+        <button data-sound="dog">Dog</button>
+        <button data-sound="clap">Clap</button>
+        <button data-sound="pop">Pop</button>
+        <button data-sound="laugh">Laugh</button>
+    </div>
+
+    <div class = "mute">
+        <button id="muteBtn">Mute</button>
+    </div>
+
+    <div class="control">
+        <h2>VOLUME</h2>
+        <input class="Vol-control" id="volume" type="range" min="0" max="1" step="0.01" value="1">
+    </div>
+
+</body>
+<script src="script.js"></script>
+
+</html>
